@@ -181,10 +181,10 @@ years, as printed; the last column is the unrounded value.
   ages. The 23 ages then use words 439–490.
 - NumPy's legacy `normal(loc, scale)` computes `loc + scale * z` with the polar method; the
   23rd draw leaves one normal cached, which nothing in the table uses.
-- The Generator details table below abbreviates the call. Its stream positions 170–192 count
-  normals after one `randint(0, 2**16)` and one `random_sample()`, which
-  `rngdetect_replay_kit/replay.py` performs. `np.random.normal(39, 10, 193)` straight after
-  seeding does not reproduce the ages (observation 10).
+- The Generator details table below lists the kit's calls: one `randint(0, 2**16)`, one
+  `random_sample()`, then the normals. Its stream positions 170–192 count normals after those two
+  calls. `np.random.normal(39, 10, 193)` straight after seeding, without them, does not reproduce
+  the ages (observation 10).
 
 ## About this reproduction
 
