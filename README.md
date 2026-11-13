@@ -216,7 +216,7 @@ cover the rest of the reproduction.
 
 | block | where | Python (NumPy) | MATLAB / R | stream positions | values reproduced |
 |---|---|---|---|---|---|
-| F1B1 | TABLE 2, column 'Age (years)' | `np.random.seed(0)`, then `np.random.normal(39, 10, 193)` | — | 170–192 | 22 of 22 |
+| F1B1 | TABLE 2, column 'Age (years)' | `np.random.seed(0)`, then `np.random.randint(0, 2**16)`, then `np.random.random_sample()`, then `np.random.normal(39, 10, 193)` | — | 170–192 | 22 of 22 |
 
 - **Stream positions** are 0-based draws after seeding. A block starting at position *k* takes
   the values that follow the first *k* draws; the code draws through the block's last position
