@@ -54,9 +54,17 @@ The ages are reproduced by this Python (NumPy) program:
 
 ```python
 import numpy as np
+
 np.random.seed(0)
-# ... 439 32-bit words of earlier draws (what they were is unknown; see Technical notes)
-age = np.random.normal(39, 10, 23).astype(int)   # P1..P23, in table order
+# Earlier draws: 439 32-bit words in all (what the original program drew here is unknown;
+# these three calls only reach the same stream position; see Technical notes)
+np.random.randint(0, 2**16)        # 1 word
+np.random.random_sample()          # 2 words
+np.random.standard_normal(170)     # 436 words (109 polar-method attempts of 4 words each)
+
+# Table 2, "Age (years)", P1..P23 in table order: normal(mean 39, SD 10), truncated to whole years
+age = np.random.normal(39, 10, 23).astype(int)
+print(age)
 ```
 
 - The ages are normal draws with mean 39 and SD 10. `.astype(int)` truncates toward zero, which
